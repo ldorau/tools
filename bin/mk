@@ -1,10 +1,13 @@
 #!/bin/bash -e
 
+HALF=$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
+JOBS=$(( HALF < 12 ? HALF : 12 ))
+
 if [ "$1" == "-c" ]; then
 	shift
-	make -j clobber
+	make -j$JOBS clobber
 fi
 
-make -j12 EXTRA_CFLAGS="-DUSE_VALGRIND -DUSE_LIBUNWIND $*" test \
-	&& echo "Done   (make -j12 EXTRA_CFLAGS="-DUSE_VALGRIND -DUSE_LIBUNWIND $*" test)" \
-	|| echo "FAILED (make -j12 EXTRA_CFLAGS="-DUSE_VALGRIND -DUSE_LIBUNWIND $*" test)"
+make -j$JOBS EXTRA_CFLAGS="-DUSE_VALGRIND -DUSE_LIBUNWIND $*" test \
+	&& echo "Done   (make -j$JOBS EXTRA_CFLAGS="-DUSE_VALGRIND -DUSE_LIBUNWIND $*" test)" \
+	|| echo "FAILED (make -j$JOBS EXTRA_CFLAGS="-DUSE_VALGRIND -DUSE_LIBUNWIND $*" test)"

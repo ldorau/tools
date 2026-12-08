@@ -4,6 +4,6 @@ sudo mount -t tmpfs -o size=4g tmpfs /tmpfs
 mkdir /tmpfs/local
 mkdir /tmpfs/pmem
 mkdir /tmpfs/non-pmem
-make -j all check
+make -j$(( $(nproc) > 1 ? $(nproc) / 2 : 1 )) all check
 sudo umount /tmpfs
 

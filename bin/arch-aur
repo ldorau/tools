@@ -6,7 +6,7 @@ mkdir -p ~/aur
 cd ~/aur
 #[ -d "$1" -a "$2" == "-f" ] && rm -rf ./$1
 
-export MAKEFLAGS="-j$(( $(nproc) - 2 ))"
+export MAKEFLAGS="-j$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))"
 
 function remove_build() {
 	DIR=$(find /mnt/files/repos/arch-linux/abs/makepkg/$1/ -name build 2>/dev/null)

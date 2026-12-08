@@ -1,0 +1,12 @@
+#!/bin/bash
+
+[ "$(hostname)" != "DUT1044PVC" ] && echo "Not DNP-03 !" && exit 0
+
+# lspci -nn | grep -i "0bd5\|0bd6\|0bd7\|0bd8\|0bd9\|0bda\|0bdb"
+
+set -x
+
+echo "0000:29:00.0" | sudo tee /sys/bus/pci/drivers/i915/unbind
+echo "0000:29:00.0" | sudo tee /sys/bus/pci/drivers/i915/bind
+echo "0000:3a:00.0" | sudo tee /sys/bus/pci/drivers/i915/unbind
+echo "0000:3a:00.0" | sudo tee /sys/bus/pci/drivers/i915/bind

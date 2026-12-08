@@ -1,1 +1,3 @@
-MEMCHECK=force-enable make -j8 CC=gcc EXTRA_CFLAGS=-DUSE_VALGRIND MEMCHECK=force-enable pcheck 2>&1 | tee log.txt
+HALF=$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
+JOBS=$(( HALF < 8 ? HALF : 8 ))
+MEMCHECK=force-enable make -j$JOBS CC=gcc EXTRA_CFLAGS=-DUSE_VALGRIND MEMCHECK=force-enable pcheck 2>&1 | tee log.txt
