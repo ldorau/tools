@@ -3,11 +3,11 @@
 # export DIR="$HOME/work/llvm"
 # cd $DIR
 # python3 ./buildbot/configure.py -t Debug -w .. -s . -o ./build --native_cpu -DCMAKE_INSTALL_PREFIX=$DIR/build/install -DCMAKE_C_COMPILER_LAUNCHER=ccache -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DLLVM_INSTALL_UTILS=ON -DUR_BUILD_ADAPTER_L0=ON -DUR_BUILD_ADAPTER_L0_V2=ON -DUR_BUILD_ADAPTER_HIP=OFF -DUR_BUILD_ADAPTER_CUDA=OFF -DUR_BUILD_ADAPTER_OPENCL=ON -DUR_BUILD_ADAPTER_NATIVE_CPU=ON -DUR_USE_EXTERNAL_UMF=OFF
-# python3 ./buildbot/compile.py -s . -o ./build -j $(( $(nproc) / 2 ))
-# python3 ./buildbot/compile.py -s . -o ./build -t sycl-toolchain -j $(( $(nproc) / 2 ))
-# python3 ./buildbot/compile.py -s . -o ./build -t FileCheck -j $(( $(nproc) / 2 ))
-# python3 ./buildbot/compile.py -s . -o ./build -t not -j $(( $(nproc) / 2 ))
-# python3 ./buildbot/compile.py -s . -o ./build -t check-sycl-unittests -j $(( $(nproc) / 2 ))
+# python3 ./buildbot/compile.py -s . -o ./build -j $(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
+# python3 ./buildbot/compile.py -s . -o ./build -t sycl-toolchain -j $(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
+# python3 ./buildbot/compile.py -s . -o ./build -t FileCheck -j $(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
+# python3 ./buildbot/compile.py -s . -o ./build -t not -j $(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
+# python3 ./buildbot/compile.py -s . -o ./build -t check-sycl-unittests -j $(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
 #
 
 export ZE_ENABLE_ALT_DRIVERS=~/workdir/compute-runtime-build/bin/libze_intel_gpu.so
@@ -18,7 +18,7 @@ set -x
 
 [ "$VIRTUAL_ENV" = "" ] && ( cd ; python3 -m venv .venv ; source .venv/bin/activate ; cd - )
 
-NPROC=$(( $(nproc) / 2 ))
+NPROC=$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
 if [ "$1" = "N" ]; then
 	NPROC=$2
 	shift 2

@@ -111,7 +111,7 @@ fi
 # All intermediate build artifacts go into a temporary directory that is
 # printed at the end so the user can clean it up manually if desired.
 WORKDIR="$(mktemp -d)"
-NPROC="$(( $(nproc) / 2 ))"
+NPROC="$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))"
 
 echo "=== Building unitrace tag: ${TAG} ==="
 echo "=== Install prefix: ${PREFIX} ==="

@@ -3,7 +3,7 @@
 set +e
 set -x
 
-NPROC=$(( $(nproc) / 2 ))
+NPROC=$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))
 if [ "$1" = "N" ]; then
 	NPROC=$2
 	shift 2

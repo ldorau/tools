@@ -113,7 +113,7 @@ if [ -n "${BUILD_TMPDIR:-}" ]; then
 else
     WORKDIR="$(mktemp -d)"
 fi
-NPROC="$(( $(nproc) / 2 ))"
+NPROC="$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))"
 
 echo "=== Building IGC ref: ${IGC_REF} ==="
 echo "=== Install prefix: ${PREFIX} ==="

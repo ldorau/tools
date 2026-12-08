@@ -42,7 +42,7 @@ cmake -GNinja -B "$CTS_BUILD_DIR" -S "$CTS_SRC_DIR" \
   -DDPCPP_ENABLE_PREVIEW_CHANGES=OFF
 
 echo "==> Building test_multi_ptr"
-ninja -C "$CTS_BUILD_DIR" test_multi_ptr
+ninja -C "$CTS_BUILD_DIR" -j "$(( $(nproc) > 1 ? $(nproc) / 2 : 1 ))" test_multi_ptr
 
 echo "==> Running test_multi_ptr on $DEVICE_SELECTOR"
 ONEAPI_DEVICE_SELECTOR="$DEVICE_SELECTOR" "$CTS_BUILD_DIR/bin/test_multi_ptr"
