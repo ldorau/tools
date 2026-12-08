@@ -1,15 +1,7 @@
 #!/bin/bash
 
-function update_repo() {
-	cd $HOME/work/$1/
-	BRANCH=$(git-get-current-branch)
-	echo "================"
-	echo "Updating repo >>> $1 <<<:"
-	git fetch --all
-	git reset --hard origin/$BRANCH
-	git log --oneline -3
-	echo "^^^^^^^^^^^^^^^^"
-}
+# $1 - repo name
+# $2 - if ( $2 = "daily" ) then update only once pre day
 
 if [ "$1" = "" ]; then
 	echo "Error: no repo given!"
@@ -21,4 +13,17 @@ if [ ! -d $HOME/work/$1 ]; then
 	exit 1
 fi
 
-update_repo $1
+DATE_FILE=$HOME/.date-$1
+touch $DATE_FILE
+DATE=$(date +%Y-%m-%d)
+if [ "$2" != "daily" -o "$(cat $DATE_FILE)" != "$DATE" ]; then
+	echo "$DATE" > $DATE_FILE
+	cd $HOME/work/$1/
+	BRANCH=$(git-get-current-branch)
+	echo "================"
+	echo "Updating repo >>> $1 <<<:"
+	git fetch --all
+	git reset --hard origin/$BRANCH
+	git log --oneline -3
+	echo "^^^^^^^^^^^^^^^^"
+fi
