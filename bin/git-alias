@@ -21,6 +21,11 @@ fi
 echo "git-alias: $GIT_ALIAS"
 
 TOOLS=$(dirname $(realpath $GIT_ALIAS))
+
+if [ "$(which git-get-current-repo)" = "" ]; then
+	export PATH=$PATH:$TOOLS
+fi
+
 alias ed="$TOOLS/ed"
 
 alias date-git='date +"%a %b %-d %H:%M:%S %Y %z"'
