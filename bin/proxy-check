@@ -11,5 +11,10 @@ if [ "$(which wget 2>/dev/null)" = "" ]; then
 fi
 
 if ! wget -q --spider -t1 -T1 www.google.com; then
-	source $WD/proxy-toggle-all.sh
+	if [ -f $WD/proxy-toggle-all.sh ]; then
+		source $WD/proxy-toggle-all.sh
+	else
+		echo "Error: file not found: $WD/proxy-toggle-all.sh"
+		exit 1
+	fi
 fi

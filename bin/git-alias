@@ -1,7 +1,11 @@
 #!/bin/bash
 
+WD=$(pwd)
+
 function check_rpi_branch() {
-	git merge-base --is-ancestor master origin/rpi && git reset --hard origin/rpi
+	if [ "$(git-get-current-repo)" = "mytools" ]; then
+		git merge-base --is-ancestor master origin/rpi && git reset --hard origin/rpi
+	fi
 }
 
 GIT_ALIAS=$(which git-alias)
@@ -64,17 +68,16 @@ else
 	echo "Done. Git aliases sourced correctly."
 fi
 
-DATE_FILE=$HOME/.date-mytools
+cd $TOOLS
+
+REPO=$(git-get-current-repo)
+DATE_FILE=$HOME/.date-$REPO
 touch $DATE_FILE
 DATE=$(date +%Y-%m-%d)
 if [ "$(cat $DATE_FILE)" != "$DATE" ]; then
 	echo "$DATE" > $DATE_FILE
-	WD=$(pwd)
-	TOOLS=$(dirname $(which git-alias))
-	cd $TOOLS
-	REPO=$(git-get-current-repo)
 	if [ "$REPO" != "" ]; then
-		echo "Pulling mytools ..."
+		echo "Pulling $REPO ..."
 		proxy-check
 		if git pull; then
 			check_rpi_branch
@@ -83,5 +86,6 @@ if [ "$(cat $DATE_FILE)" != "$DATE" ]; then
 			( git pull && check_rpi_branch ) || true
 		fi || true
 	fi || true
-	cd $WD
 fi
+
+cd $WD > /dev/null 2>&1
