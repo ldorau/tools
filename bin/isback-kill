@@ -4,8 +4,8 @@ function is_process() {
 	ps aux | grep -e "$1" | grep -v -e grep | grep -e "$1"
 }
 
-rm -f /tmp/gw-wait-*
+rm -f /tmp/gw-wait-*$1
 
-is_process "isback.sh " && killall isback.sh
-is_process "isback.sh " && sleep 1
-is_process "isback.sh " && killall -9 isback.sh
+is_process "isback.sh $1" && killall isback.sh
+is_process "isback.sh $1" && sleep 1
+is_process "isback.sh $1" && killall -9 isback.sh
