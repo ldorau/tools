@@ -5,6 +5,12 @@ WD=$(pwd)
 function check_rpi_branch() {
 	if [ "$(git-get-current-repo)" = "mytools" ]; then
 		git fetch --all
+		if [ $(git diff master origin/rpi | wc -l) -gt 0 ]; then
+			echo "   OK: <master> differs from <origin/rpi>"
+		else
+			echo "   WRONG: <master> == <origin/rpi> - returning ..."
+			return
+		fi
 		if [ $(git diff master origin/master | wc -l) -gt 0 ]; then
 			echo "   WRONG: <master> differs from <origin/master> - returning ..."
 			return
@@ -16,12 +22,6 @@ function check_rpi_branch() {
 			return
 		else
 			echo "   OK: <master> == <rpi>"
-		fi
-		if [ $(git diff master origin/rpi | wc -l) -gt 0 ]; then
-			echo "   OK: <master> differs from <origin/rpi>"
-		else
-			echo "   WRONG: <master> == <origin/rpi> - returning ..."
-			return
 		fi
 		if git merge-base --is-ancestor master origin/rpi; then
 			echo "   OK: <master> is ancestor of <origin/rpi>"
