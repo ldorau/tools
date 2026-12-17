@@ -1,5 +1,5 @@
 #!/bin/bash
 
-killall monitor || killall -9 monitor
+killall pmonitor || killall -9 pmonitor
 
-nohup monitor $1 &
+nohup pmonitor $1 &
