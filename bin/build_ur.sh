@@ -37,6 +37,9 @@ make -j $NPROC && make -j $NPROC install || make
 make -j $NPROC install
 
 cmake --build . -j $NPROC
+RV=$?
+
+[ "$1" = "skip" ] && exit $RV
 
 # cmake --build . -j $NPROC -- check-unified-runtime-conformance
 # echo ">>> conformance L0v1"
